@@ -1,7 +1,7 @@
 # AGENTS.md
 
-- LEARNINGS: `.enggflo/learning.md` · append: `/enggflo-init "<mistake>"`
-- DOCS: `design.md` (architecture) · `conventions.md` (naming, git) · `.enggflo/brain.md` (decisions, open threads) <!-- enggflo -->
+- LEARNINGS: local learnings log (not tracked)
+- DOCS: `design.md` (architecture) · `conventions.md` (naming, git) · local brain notes (decisions, open threads; not tracked)
 
 ## Project
 
@@ -16,13 +16,13 @@
 - `pnpm dev` — Vite dev server · unverified: long-running server
 - `pnpm dev2` — JSON Server :8080 + Vite (both local devDeps) · unverified: long-running server
 - `pnpm build` — Vite production build to `public/build` (gitignored) · unverified: writes build output
-- `pnpm build:static` — SPA without Laravel → `dist/` + `dist/api/wizkid.json` + `favicon.svg` + `_headers` from `resources/static/` (`vite.static.config.js`) · unverified: writes `dist/` <!-- enggflo -->
-- `pnpm run deploy` — `build:static` + `wrangler deploy`; needs wrangler v4 (devDependency) + `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` (names only) · unverified: external deploy <!-- enggflo -->
+- `pnpm build:static` — SPA without Laravel → `dist/` + `dist/api/wizkid.json` + `favicon.svg` + `_headers` from `resources/static/` (`vite.static.config.js`) · unverified: writes `dist/`
+- `pnpm run deploy` — `build:static` + `wrangler deploy`; needs wrangler v4 (devDependency) + `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` (names only) · unverified: external deploy
 - `pnpm test` — Vitest (`vitest.config.js`, `tests/js/*.test.js`) · verified 2026-11-08: 6 files, 36 tests passed
 - `pnpm audit --audit-level high` — must report no high/critical · unverified: network call, not run
 - `composer install && php artisan serve` — Laravel on :8000 · unverified: `composer` not on PATH, no `vendor/`
 - `vendor/bin/phpunit` — PHP stub tests (`phpunit.xml`) · unverified: no `vendor/`; `php` present at `/opt/homebrew/bin/php`
-- `/verify [filter]` — `.opencode/commands/verify.md` → `pnpm test` gate <!-- enggflo -->
+- `/verify [filter]` — local command → `pnpm test` gate
 
 ## Architecture
 
@@ -38,7 +38,7 @@
 | Laravel | `app/` · `routes/` · `config/` · `database/` |
 
 - CI/CD: none (no `.github/workflows/`).
-- HOSTING: live demo = static Vue front end only (no PHP); Laravel runs locally only and has no wizkid API. https://sg-laravel-vue-vite.engg.app = `pnpm build:static` → `dist/` on a Cloudflare Worker with static assets (`wrangler.jsonc`, `pnpm run deploy`). No other host. Vercel · Netlify · Railway · Cloudflare Pages · engg.me retired — NEVER document them as live. <!-- enggflo -->
+- HOSTING: live demo = static Vue front end only (no PHP); Laravel runs locally only and has no wizkid API. https://sg-laravel-vue-vite.engg.app = `pnpm build:static` → `dist/` on a Cloudflare Worker with static assets (`wrangler.jsonc`, `pnpm run deploy`). No other host. Vercel · Netlify · Railway · Cloudflare Pages · engg.me retired — NEVER document them as live.
 - LEGAL: `pages/accessibility.vue` · `privacy.vue` · `terms.vue` (via `components/LegalPage.vue`), linked from `Footer.vue` with the GitHub repo link; per-route `document.title` from `resources/js/pageTitles.js`. Privacy page lists third parties (Cloudflare, picsum.photos) — update it when adding an external URL. Accessibility page claims are fact-checked against the code — update it when changing focus, landmarks, live regions or colours.
 
 ## Test profile
@@ -58,8 +58,6 @@
 - `package.json` `pnpm.overrides` — patched rollup 2, nanoid 3, picomatch 2 for audit; drop once upstream deps move.
 - pnpm does not hoist transitive packages: import from `vue`, never `@vue/runtime-core`.
 - `vitest.config.js` — separate from `vite.config.js`; skips the Laravel plugin and file routes.
-- `.enggflo/` is gitignored (`.gitignore:31`) — `.enggflo/learning.md` and `.enggflo/brain.md` are local-only; `AGENTS.md` pointers resolve only in this checkout.
-- `.enggflo/brain.md` — pointer at line 4 (`AGENTS.md:4`) has no file yet.
 
 - LICENSE: MIT (`LICENSE`, `package.json`, `composer.json`).
 
@@ -67,14 +65,14 @@
 
 | task | route |
 |---|---|
-| repeated mistake or non-obvious fix | `/enggflo-init "<mistake>"` → `.enggflo/learning.md` |
-| dependency review | `/enggflo-maintenance` → `.backlog/`; done items → `.done/` |
+| repeated mistake or non-obvious fix | append to the local learnings log |
+| dependency review | local backlog; done items in local done list |
 | unit test gate | `/verify [filter]` → `pnpm test` |
 | colours, tokens, focus, fonts, dark mode, layout | skill `wizkid-design-tokens` |
 | new page or route, external URL, a11y or privacy copy | skill `wizkid-route-and-legal-sync` · agent `legal-a11y-auditor` (read-only) |
 | build, preview, deploy, hosting | skill `wizkid-static-deploy` |
 
-## References <!-- enggflo -->
+## References
 
 - vue — https://vuejs.org/llms.txt (llms.txt)
 - vue-router — https://router.vuejs.org/llms.txt (llms.txt)
